@@ -8,8 +8,8 @@ package com.techlab.articulo.model;
  * Agrega como dato propio:
  * - días para vencimiento
  */
-public class ArticuloAlimenticio extends Articulo {
 
+public class ArticuloAlimenticio extends Articulo {
     private int diasParaVencimiento;
 
     public ArticuloAlimenticio(int codigo, String nombre, double precio, Categoria categoria, int diasParaVencimiento) {
@@ -25,8 +25,10 @@ public class ArticuloAlimenticio extends Articulo {
     public void setDiasParaVencimiento(int diasParaVencimiento) {
         this.diasParaVencimiento = diasParaVencimiento;
     }
-     // estos dos methdos son abstractos en la clase padre, por eso los implementamos acá. cada clase hija tiene su propia implementación.
-     // y esta obligada a implementarlo. 
+
+    // estos dos methdos son abstractos en la clase padre, por eso los implementamos acá. cada clase hija tiene su propia implementación.
+    // y esta obligada a implementarlo.
+
     @Override
     public String getTipoArticulo() {
         return "Alimenticio";

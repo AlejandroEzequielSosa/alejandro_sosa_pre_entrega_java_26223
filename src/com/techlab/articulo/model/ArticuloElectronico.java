@@ -10,8 +10,8 @@ package com.techlab.articulo.model;
  * - puede reutilizar getters y setters heredados
  * - solo agrega lo específico de este subtipo
  */
-public class ArticuloElectronico extends Articulo {
 
+public class ArticuloElectronico extends Articulo {
     private int garantiaMeses;
 
     /*
@@ -20,6 +20,7 @@ public class ArticuloElectronico extends Articulo {
      * Llama a super(...) para inicializar los atributos heredados.
      * Luego inicializa su atributo propio.
      */
+
     public ArticuloElectronico(int codigo, String nombre, double precio, Categoria categoria, int garantiaMeses) {
         super(codigo, nombre, precio, categoria);
         this.garantiaMeses = garantiaMeses;
@@ -56,6 +57,7 @@ public class ArticuloElectronico extends Articulo {
      *
      * En este caso reutilizamos super.toString() y le agregamos una aclaración.
      */
+
     @Override
     public String toString() {
         return super.toString() + " [subtipo electrónico]";

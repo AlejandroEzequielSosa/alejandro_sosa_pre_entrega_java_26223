@@ -6,8 +6,8 @@ package com.techlab.articulo.model;
  * En esta clase no hay cambios conceptuales grandes respecto de la clase anterior.
  * Sigue siendo un objeto que luego se asigna a los artículos.
  */
-public class Categoria {
 
+public class Categoria {
     private int codigo;
     private String nombre;
     private String descripcion;
@@ -44,10 +44,10 @@ public class Categoria {
 
     @Override
     public String toString() {
-        return "Categoría {" +
-                "código=" + codigo +
-                ", nombre='" + nombre + '\'' +
-                ", descripción='" + descripcion + '\'' +
-                '}';
+        return "Categoria {\n" +
+               "  codigo=" + codigo + ",\n" +
+               "  nombre='" + nombre + "',\n" +
+               "  descripcion='" + descripcion + "'\n" +
+               "}";
     }
 }
