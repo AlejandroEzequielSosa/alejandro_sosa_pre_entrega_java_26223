@@ -1,12 +1,5 @@
 package com.techlab.articulo.model;
 
-/*
- * CLASE CATEGORIA
- * --------------------------------------------------
- * En esta clase no hay cambios conceptuales grandes respecto de la clase anterior.
- * Sigue siendo un objeto que luego se asigna a los artículos.
- */
-
 public class Categoria {
     private int codigo;
     private String nombre;
