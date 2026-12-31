@@ -20,8 +20,7 @@ public class App {
         int opcion;
         do {
             System.out.println("\n======================================================");
-            System.out.println("                 SISTEMA DE ARTÍCULOS                 ");
-            System.out.println("            CLASE 4 (HERENCIA Y TO_STRING)            ");
+            System.out.println("           SISTEMA DE GESTIÓN DE ARTÍCULOS            ");
             System.out.println("======================================================");
             System.out.println("1 - Ingresar artículo");
             System.out.println("2 - Listar artículos");
@@ -94,19 +93,14 @@ public class App {
         String nombre = leerTextoNoVacio(scanner, "Ingrese el nombre del artículo: ");
         double precio = leerDoubleNoNegativo(scanner, "Ingrese el precio del artículo: ");
 
-        System.out.println("\nCATEGORÍAS DISPONIBLES");
-        for (Categoria c : categorias) {
-            System.out.println(c.getCodigo() + " - " + c.getNombre());
-        }
-
         Categoria categoria = pedirCategoriaExistente(scanner, categorias);
 
         Articulo articulo;
         if (tipo == 1) {
-            int garantia = leerEnteroNoNegativo(scanner, "Ingrese la garantía en meses: ");
+            int garantia = pedirGarantiaMeses(scanner);
             articulo = new ArticuloElectronico(codigo, nombre, precio, categoria, garantia);
         } else {
-            int dias = leerEnteroNoNegativo(scanner, "Ingrese los días para vencimiento: ");
+            int dias = pedirDiasParaVencimiento(scanner);
             articulo = new ArticuloAlimenticio(codigo, nombre, precio, categoria, dias);
         }
 
@@ -161,25 +155,22 @@ public class App {
         String nuevoNombre = leerTextoNoVacio(scanner, "Ingrese el nuevo nombre: ");
         double nuevoPrecio = leerDoubleNoNegativo(scanner, "Ingrese el nuevo precio: ");
 
-        System.out.println("\nCATEGORÍAS DISPONIBLES");
-        for (Categoria c : categorias) {
-            System.out.println(c.getCodigo() + " - " + c.getNombre());
-        }
         Categoria nuevaCategoria = pedirCategoriaExistente(scanner, categorias);
+
+        // La lectura del último dato puede interrumpirse. Aplicá los cambios después de validarlo.
+        if (articulo instanceof ArticuloElectronico) {
+            ArticuloElectronico electronico = (ArticuloElectronico) articulo;
+            int nuevaGarantia = pedirGarantiaMeses(scanner);
+            electronico.setGarantiaMeses(nuevaGarantia);
+        } else if (articulo instanceof ArticuloAlimenticio) {
+            ArticuloAlimenticio alimenticio = (ArticuloAlimenticio) articulo;
+            int nuevosDias = pedirDiasParaVencimiento(scanner);
+            alimenticio.setDiasParaVencimiento(nuevosDias);
+        }
 
         articulo.setNombre(nuevoNombre);
         articulo.setPrecio(nuevoPrecio);
         articulo.setCategoria(nuevaCategoria);
-
-        if (articulo instanceof ArticuloElectronico) {
-            ArticuloElectronico electronico = (ArticuloElectronico) articulo;
-            int nuevaGarantia = leerEnteroNoNegativo(scanner, "Ingrese la nueva garantía en meses: ");
-            electronico.setGarantiaMeses(nuevaGarantia);
-        } else if (articulo instanceof ArticuloAlimenticio) {
-            ArticuloAlimenticio alimenticio = (ArticuloAlimenticio) articulo;
-            int nuevosDias = leerEnteroNoNegativo(scanner, "Ingrese los nuevos días para vencimiento: ");
-            alimenticio.setDiasParaVencimiento(nuevosDias);
-        }
 
         System.out.println("Artículo modificado correctamente.");
     }
@@ -227,6 +218,11 @@ public class App {
     }
 
     public static Categoria pedirCategoriaExistente(Scanner scanner, ArrayList<Categoria> categorias) {
+        System.out.println("\nCATEGORÍAS DISPONIBLES");
+        for (Categoria categoria : categorias) {
+            System.out.println(categoria.getCodigo() + " - " + categoria.getNombre());
+        }
+
         while (true) {
             int codigo = leerEntero(scanner, "Ingrese el código de la categoría: ");
             Categoria categoria = buscarCategoriaPorCodigo(categorias, codigo);
@@ -235,6 +231,14 @@ public class App {
             }
             System.out.println("Error: El código ingresado no corresponde a ninguna categoría existente. Reintente.");
         }
+    }
+
+    private static int pedirGarantiaMeses(Scanner scanner) {
+        return leerEnteroNoNegativo(scanner, "Ingrese la garantía en meses: ");
+    }
+
+    private static int pedirDiasParaVencimiento(Scanner scanner) {
+        return leerEnteroNoNegativo(scanner, "Ingrese los días para vencimiento: ");
     }
 
     public static int leerEntero(Scanner scanner, String mensaje) {
@@ -265,7 +269,7 @@ public class App {
             String linea = scanner.nextLine().trim().replace(',', '.');
             try {
                 double valor = Double.parseDouble(linea);
-                if (Double.isNaN(valor) || Double.isInfinite(valor)) {
+                if (!Double.isFinite(valor)) {
                     System.out.println("Error: Valor numérico no válido.");
                     continue;
                 }
